@@ -1,0 +1,321 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cosmic Drifter - 星际漂流者 | 游戏视觉方案</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0a1a;--card:#12122a;--text:#e0e0ff;--accent:#7B68EE;--glow:rgba(123,104,238,0.3)}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Noto+Sans+SC:wght@300;400;700&display=swap');
+body{font-family:'Inter','Noto Sans SC',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6}
+::selection{background:var(--accent);color:#fff}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(123,104,238,0.15) 0%,transparent 60%),var(--bg);padding:2rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;width:600px;height:600px;background:radial-gradient(circle,rgba(123,104,238,0.08),transparent 70%);top:-200px;left:50%;transform:translateX(-50%);pointer-events:none}
+.hero h1{font-size:clamp(2.5rem,6vw,5rem);font-weight:800;background:linear-gradient(135deg,#7B68EE,#87CEEB,#FFD700);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:1rem;letter-spacing:-0.02em}
+.hero .subtitle{font-size:clamp(1rem,2vw,1.5rem);color:rgba(224,224,255,0.7);max-width:700px;margin-bottom:2rem;font-weight:300}
+.hero .badge{display:inline-block;padding:0.4rem 1.2rem;border:1px solid rgba(123,104,238,0.4);border-radius:100px;font-size:0.85rem;color:#87CEEB;margin:0.3rem;backdrop-filter:blur(10px);background:rgba(123,104,238,0.1)}
+.nav-dots{position:fixed;right:1.5rem;top:50%;transform:translateY(-50%);z-index:100;display:flex;flex-direction:column;gap:0.8rem}
+.nav-dots a{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.2);display:block;transition:all 0.3s}
+.nav-dots a:hover,.nav-dots a.active{background:var(--accent);box-shadow:0 0 10px var(--glow)}
+section{padding:4rem 2rem;max-width:1400px;margin:0 auto}
+h2{font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:700;margin-bottom:0.5rem}
+h3{font-size:1.3rem;font-weight:600;color:#87CEEB;margin-bottom:1rem}
+.section-label{font-size:0.8rem;text-transform:uppercase;letter-spacing:3px;color:var(--accent);margin-bottom:0.5rem}
+.ia-section{padding:4rem 2rem}
+.ia-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;max-width:1200px;margin:2rem auto}
+.ia-card{background:var(--card);border-radius:16px;padding:2rem;border:1px solid rgba(255,255,255,0.06)}
+.ia-card h4{font-size:1.1rem;color:#FFD700;margin-bottom:0.8rem}
+.ia-card ul{list-style:none;padding:0}
+.ia-card li{padding:0.4rem 0;padding-left:1.5rem;position:relative;font-size:0.95rem;color:rgba(224,224,255,0.8)}
+.ia-card li::before{content:'→';position:absolute;left:0;color:var(--accent)}
+.tree-diagram{background:var(--card);border-radius:16px;padding:2rem;margin:2rem auto;max-width:1000px;font-family:monospace;white-space:pre;font-size:clamp(0.6rem,1.2vw,0.9rem);line-height:1.8;color:#87CEEB;overflow-x:auto;border:1px solid rgba(255,255,255,0.06)}
+.scheme-section{padding:6rem 2rem;position:relative}
+.scheme-section::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.1),transparent)}
+.scheme-header{text-align:center;margin-bottom:3rem}
+.scheme-header .scheme-num{font-size:6rem;font-weight:800;opacity:0.06;position:absolute;top:-1rem;left:50%;transform:translateX(-50%);pointer-events:none}
+.palette{display:flex;gap:0.5rem;justify-content:center;margin:1.5rem 0;flex-wrap:wrap}
+.palette .swatch{width:60px;height:60px;border-radius:12px;position:relative;cursor:pointer;transition:transform 0.2s}
+.palette .swatch:hover{transform:scale(1.15)}
+.palette .swatch::after{content:attr(data-name);position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-size:0.65rem;white-space:nowrap;opacity:0.6}
+.tags{display:flex;gap:0.5rem;justify-content:center;flex-wrap:wrap;margin:1rem 0}
+.tags span{padding:0.3rem 0.8rem;border-radius:100px;font-size:0.75rem;border:1px solid rgba(255,255,255,0.15);color:rgba(224,224,255,0.7)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;margin:2rem 0}
+.gallery-item{border-radius:12px;overflow:hidden;background:var(--card);border:1px solid rgba(255,255,255,0.06);transition:all 0.3s;cursor:pointer}
+.gallery-item:hover{transform:translateY(-4px);border-color:rgba(123,104,238,0.3);box-shadow:0 20px 40px rgba(0,0,0,0.3)}
+.gallery-item img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.gallery-item .caption{padding:0.8rem 1rem;font-size:0.85rem;color:rgba(224,224,255,0.7)}
+.gallery-item .caption strong{color:var(--text);font-weight:600}
+.lightbox{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.95);z-index:1000;display:none;align-items:center;justify-content:center;cursor:zoom-out}
+.lightbox.active{display:flex}
+.lightbox img{max-width:95%;max-height:95%;object-fit:contain;border-radius:8px}
+.footer{text-align:center;padding:4rem 2rem;color:rgba(224,224,255,0.4);font-size:0.85rem}
+.footer a{color:var(--accent);text-decoration:none}
+.scheme-a{--scheme-color:#7B68EE}
+.scheme-b{--scheme-color:#E040FB}
+.scheme-c{--scheme-color:#4CAF50}
+.scheme-d{--scheme-color:#7C4DFF}
+.scheme-e{--scheme-color:#FF6B9D}
+.concept-box{background:var(--card);border-radius:16px;padding:2rem;margin:2rem auto;max-width:900px;text-align:center;border:1px solid rgba(255,255,255,0.06)}
+.concept-box p{color:rgba(224,224,255,0.75);font-size:1.05rem;line-height:1.8}
+.stats-row{display:flex;gap:2rem;justify-content:center;margin:2rem 0;flex-wrap:wrap}
+.stat{text-align:center}
+.stat .num{font-size:2.5rem;font-weight:800;color:var(--accent)}
+.stat .label{font-size:0.8rem;color:rgba(224,224,255,0.5);text-transform:uppercase;letter-spacing:1px}
+@media(max-width:768px){.ia-grid{grid-template-columns:1fr}.gallery{grid-template-columns:1fr}.nav-dots{display:none}.hero h1{font-size:2rem}}
+</style>
+</head>
+<body>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('active')"><img id="lb-img" src="" alt=""></div>
+
+<!-- Hero -->
+<section class="hero" id="top">
+<h1>🛸 Cosmic Drifter</h1>
+<p class="subtitle">星际漂流者 — 外星角色驾驶UFO降落地球，在奇异地形中跑酷探索的独立像素冒险游戏</p>
+<div>
+<span class="badge">🎮 2D横版跑酷</span>
+<span class="badge">🌍 6大奇异地形</span>
+<span class="badge">🛸 UFO升级系统</span>
+<span class="badge">📖 图鉴收集</span>
+<span class="badge">🗺️ 开放探索</span>
+</div>
+<div class="stats-row" style="margin-top:3rem">
+<div class="stat"><div class="num">5</div><div class="label">视觉方案</div></div>
+<div class="stat"><div class="num">40</div><div class="label">概念设计稿</div></div>
+<div class="stat"><div class="num">8</div><div class="label">核心界面</div></div>
+<div class="stat"><div class="num">2K</div><div class="label">分辨率</div></div>
+</div>
+</section>
+
+<!-- Concept -->
+<section id="concept">
+<div class="section-label">GAME CONCEPT</div>
+<h2>🌌 游戏概念</h2>
+<div class="concept-box">
+<p>一位充满好奇心的外星探险者，驾驶着UFO降落在地球——这个对TA来说充满未知与惊喜的星球。<br>
+在荧光森林、水晶洞穴、漂浮岛屿、深海遗迹、火山熔岩、极光冰原中跑酷探索，<br>
+与各种奇妙的地球居民对话交流，收集万物，升级飞碟，记录这段奇妙的星际旅程。</p>
+</div>
+</section>
+
+<!-- Information Architecture -->
+<section class="ia-section" id="architecture">
+<div class="section-label">INFORMATION ARCHITECTURE</div>
+<h2>🏗️ 信息架构 & UX系统设计</h2>
+<div class="tree-diagram">
+┌─────────────────────────────────────────────────┐
+│                   主界面 Main Menu                │
+│    UFO降落地球 · 开始游戏 · 设置 · 退出           │
+└──────────────────────┬──────────────────────────┘
+                       │
+         ┌─────────────┼─────────────┐
+         │             │             │
+    ┌────▼────┐  ┌─────▼─────┐  ┌───▼────┐
+    │ 局外系统 │  │  局内系统  │  │  社交   │
+    │  Meta   │  │  In-Game  │  │  系统   │
+    └────┬────┘  └─────┬─────┘  └────────┘
+         │             │
+   ┌─────┼─────┐  ┌────┼─────┐
+   │  │  │  │  │  │    │     │
+  UFO 背 图 日 成 世界 跑酷  NPC
+  升级 包 鉴 志 长 地图 探索  对话
+</div>
+
+<div class="ia-grid">
+<div class="ia-card">
+<h4>🚀 局外系统 Meta-Game</h4>
+<ul>
+<li><strong>UFO升级系统</strong> — 引擎/护盾/扫描仪/牵引光束/外壳，3级进化</li>
+<li><strong>背包系统</strong> — 装备/素材/收集品/关键道具，4级稀有度</li>
+<li><strong>图鉴系统</strong> — 生物/地形/物品/NPC百科，扫描解锁机制</li>
+<li><strong>日志系统</strong> — 探索日记/任务追踪/剧情回顾</li>
+<li><strong>成长系统</strong> — 经验等级 + 跑酷/交际/收集三条技能树</li>
+</ul>
+</div>
+<div class="ia-card">
+<h4>🎮 局内系统 In-Game</h4>
+<ul>
+<li><strong>2D横屏跑酷</strong> — 移动/跳跃/冲刺/特殊能力，主路线+隐藏区域</li>
+<li><strong>NPC对话</strong> — 底部弹出式对话框，3选项分支，好感度系统</li>
+<li><strong>世界地图</strong> — 6大区域：荧光森林/水晶洞穴/漂浮岛屿/深海遗迹/火山熔岩/极光冰原</li>
+<li><strong>收集品</strong> — 星尘货币/零件碎片/图鉴素材/隐藏彩蛋</li>
+<li><strong>HUD</strong> — HP条/能量条/星尘计数/小地图/技能按钮</li>
+</ul>
+</div>
+<div class="ia-card">
+<h4>🗺️ 6大探索区域</h4>
+<ul>
+<li>🌿 <strong>荧光森林</strong> — 发光植物、萤火虫群、树精NPC</li>
+<li>💎 <strong>水晶洞穴</strong> — 晶体反射、地底湖泊、矿工NPC</li>
+<li>🏝️ <strong>漂浮岛屿</strong> — 云海、藤蔓桥、风之精灵NPC</li>
+<li>🌊 <strong>深海遗迹</strong> — 海底神殿、古代机关、人鱼NPC</li>
+<li>🌋 <strong>火山熔岩</strong> — 岩浆河流、热气柱、火蜥蜴NPC</li>
+<li>❄️ <strong>极光冰原</strong> — 北极光、冰雕、因纽特NPC</li>
+</ul>
+</div>
+<div class="ia-card">
+<h4>📐 界面清单 (8个核心界面)</h4>
+<ul>
+<li>1. <strong>主界面</strong> — 登录/主菜单（UFO降落地球场景）</li>
+<li>2. <strong>世界地图</strong> — 各奇异地形选择界面</li>
+<li>3. <strong>局内跑酷</strong> — 2D横屏跑酷+探索HUD</li>
+<li>4. <strong>NPC对话</strong> — 对话框+角色立绘</li>
+<li>5. <strong>UFO升级</strong> — 飞碟改装界面</li>
+<li>6. <strong>背包</strong> — 物品管理界面</li>
+<li>7. <strong>图鉴</strong> — 地球百科收集界面</li>
+<li>8. <strong>日志</strong> — 探索记录界面</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- Scheme A -->
+<section class="scheme-section scheme-a" id="scheme-a">
+<div class="scheme-header">
+<div class="section-label">SCHEME A</div>
+<h2>🌈 方案A — 梦幻星尘 Dreamy Stardust</h2>
+<p style="color:rgba(224,224,255,0.6);margin-top:0.5rem">柔和发光粒子 · 渐变星云色彩 · 温暖光晕 · Celeste般的梦幻独立游戏质感</p>
+<div class="tags"><span>#梦幻</span><span>#柔光</span><span>#渐变</span><span>#童话科幻</span><span>#治愈探索</span></div>
+<div class="palette">
+<div class="swatch" style="background:#7B68EE" data-name="梦幻紫"></div>
+<div class="swatch" style="background:#87CEEB" data-name="天空蓝"></div>
+<div class="swatch" style="background:#1A1040" data-name="深夜紫"></div>
+<div class="swatch" style="background:#FFD700" data-name="星尘金"></div>
+<div class="swatch" style="background:#F0E6FF" data-name="月光白"></div>
+</div>
+</div>
+<div class="gallery">
+<div class="gallery-item" onclick="openLB(this)"><img src="images/A1.png" alt="A1"><div class="caption"><strong>A1 主界面</strong> Main Menu</div></div>
+<div class="gallery-item" onclick="openLB(this)"><img src="images/A2.png" alt="A2"><div class="caption"><strong>A2 世界地图</strong> World Map</div></div>
+<div class="gallery-item" onclick="openLB(this)"><img src="images/A3.png" alt="A3"><div class="caption"><strong>A3 局内跑酷</strong> Parkour HUD</div></div>
+<div class="gallery-item" onclick="openLB(this)"><img src="images/A4.png" alt="A4"><div class="caption"><strong>A4 NPC对话</strong> Dialogue</div></div>
+<div class="gallery-item" onclick="openLB(this)"><img src="images/A5.png" alt="A5"><div class="caption"><strong>A5 UFO升级</strong> Upgrade</div></div>
+<div class="gallery-item" onclick="openLB(this)"><img src="images/A6.png" alt="A6"><div class="caption"><strong>A6 背包</strong> Inventory</div></div>
+<div class="gallery-item" onclick="openLB(this)"><img src="images/A7.png" alt="A7"><div class="caption"><strong>A7 图鉴</strong> Encyclopedia</div></div>
+<div class="gallery-item" onclick="openLB(this)"><img src="images/A8.png" alt="A8"><div class="caption"><strong>A8 日志</strong> Journal</div></div>
+</div>
+</section>
+
+<!-- Scheme B -->
+<section class="scheme-section scheme-b" id="scheme-b">
+<div class="scheme-header">
+<div class="section-label">SCHEME B</div>
+<h2>⚡ 方案B — 霓虹脉冲 Neon Pulse</h2>
+<p style="color:rgba(224,224,255,0.6);margin-top:0.5rem">赛博朋克 · 霓虹暗夜 · 故障纹理 · Hyper Light Drifter般的冷酷科技美学</p>
+<div class="tags"><span>#赛博朋克</span><span>#霓虹</span><span>#暗夜</span><span>#故障纹</span><span>#科技感</span></div>
+<div class="palette">
+<div class="swatch" style="background:#E040FB" data-name="霓虹紫"></div>
+<div class="swatch" style="background:#00E5FF" data-name="赛博青"></div>
+<div class="swatch" style="background:#0A0A14" data-name="深空黑"></div>
+<div class="swatch" style="background:#FF1744" data-name="警告红"></div>
+<div class="swatch" style="background:#B2EBF2" data-name="冷光蓝白"></div>
+</div>
+</div>
+<div class="gallery">
+<div class="gallery-item" onclick="openLB(this)"><img src="images/B1.png" alt="B1"><div class="caption"><strong>B1 主界面</strong> Main Menu</div></div>
+<div class="gallery-item" onclick="openLB(this)"><img src="images/B2.png" alt="B2"><div class="caption"><strong>B2 世界地图</strong> World Map</div></div>
+<div class="gallery-item" onclick="openLB(this)"><img src="images/B3.png" alt="B3"><div class="caption"><strong>B3 局内跑酷</strong> Parkour HUD</div></div>
+<div class="gallery-item" onclick="openLB(this)"><img src="images/B4.png" alt="B4"><div class="caption"><strong>B4 NPC对话</strong> Dialogue</div></div>
+<div class="gallery-item" onclick="openLB(this)"><img src="images/B5.png" alt="B5"><div class="caption"><strong>B5 UFO升级</strong> Upgrade</div></div>
+<div class="gallery-item" onclick="openLB(this)"><img src="images/B6.png" alt="B6"><div class="caption"><strong>B6 背包</strong> Inventory</div></div>
+<div class="gallery-item" onclick="openLB(this)"><img src="images/B7.png" alt="B7"><div class="caption"><strong>B7 图鉴</strong> Encyclopedia</div></div>
+<div class="gallery-item" onclick="openLB(this)"><img src="images/B8.png" alt="B8"><div class="caption"><strong>B8 日志</strong> Journal</div></div>
+</div>
+</section>
+
+<!-- Scheme C -->
+<section class="scheme-section scheme-c" id="scheme-c">
+<div class="scheme-header">
+<div class="section-label">SCHEME C</div>
+<h2>🌿 方案C — 自然童话 Nature Tales</h2>
+<p style="color:rgba(224,224,255,0.6);margin-top:0.5rem">像素版吉卜力 · Stardew Valley般的治愈田园 · 水彩质感 · 温暖自然色调</p>
+<div class="tags"><span>#自然清新</span><span>#田园</span><span>#水彩质感</span><span>#治愈</span><span>#吉卜力</span></div>
+<div class="palette">
+<div class="swatch" style="background:#4CAF50" data-name="森林绿"></div>
+<div class="swatch" style="background:#FFB74D" data-name="暖阳橙"></div>
+<div class="swatch" style="background:#F5F0E1" data-name="羊皮纸白"></div>
+<div class="swatch" style="background:#42A5F5" data-name="天空蓝"></div>
+<div class="swatch" style="background:#3E2723" data-name="木棕色"></div>
+</div>
+</div>
+<div class="gallery">
+<div class="gallery-item" onclick="openLB(this)"><img src="images/C1.png" alt="C1"><div class="caption"><strong>C1 主界面</strong> Main Menu</div></div>
+<div class="gallery-item" onclick="openLB(this)"><img src="images/C2.png" alt="C2"><div class="caption"><strong>C2 世界地图</strong> World Map</div></div>
+<div class="gallery-item" onclick="openLB(this)"><img src="images/C3.png" alt="C3"><div class="caption"><strong>C3 局内跑酷</strong> Parkour HUD</div></div>
+<div class="gallery-item" onclick="openLB(this)"><img src="images/C4.png" alt="C4"><div class="caption"><strong>C4 NPC对话</strong> Dialogue</div></div>
+<div class="gallery-item" onclick="openLB(this)"><img src="images/C5.png" alt="C5"><div class="caption"><strong>C5 UFO升级</strong> Upgrade</div></div>
+<div class="gallery-item" onclick="openLB(this)"><img src="images/C6.png" alt="C6"><div class="caption"><strong>C6 背包</strong> Inventory</div></div>
+<div class="gallery-item" onclick="openLB(this)"><img src="images/C7.png" alt="C7"><div class="caption"><strong>C7 图鉴</strong> Encyclopedia</div></div>
+<div class="gallery-item" onclick="openLB(this)"><img src="images/C8.png" alt="C8"><div class="caption"><strong>C8 日志</strong> Journal</div></div>
+</div>
+</section>
+
+<!-- Scheme D -->
+<section class="scheme-section scheme-d" id="scheme-d">
+<div class="scheme-header">
+<div class="section-label">SCHEME D</div>
+<h2>🔮 方案D — 虚空遗迹 Void Relics</h2>
+<p style="color:rgba(224,224,255,0.6);margin-top:0.5rem">远古神秘力量 · 暗紫符文光芒 · 风化巨石遗迹 · Dead Cells般的暗黑史诗美学</p>
+<div class="tags"><span>#暗黑奇幻</span><span>#远古遗迹</span><span>#符文</span><span>#史诗</span><span>#神秘</span></div>
+<div class="palette">
+<div class="swatch" style="background:#7C4DFF" data-name="遗迹紫"></div>
+<div class="swatch" style="background:#26A69A" data-name="魔法青"></div>
+<div class="swatch" style="background:#0D0D1A" data-name="虚空黑"></div>
+<div class="swatch" style="background:#FFD740" data-name="符文金"></div>
+<div class="swatch" style="background:#E0E0E0" data-name="幽灵灰"></div>
+</div>
+</div>
+<div class="gallery">
+<div class="gallery-item" onclick="openLB(this)"><img src="images/D1.png" alt="D1"><div class="caption"><strong>D1 主界面</strong> Main Menu</div></div>
+<div class="gallery-item" onclick="openLB(this)"><img src="images/D2.png" alt="D2"><div class="caption"><strong>D2 世界地图</strong> World Map</div></div>
+<div class="gallery-item" onclick="openLB(this)"><img src="images/D3.png" alt="D3"><div class="caption"><strong>D3 局内跑酷</strong> Parkour HUD</div></div>
+<div class="gallery-item" onclick="openLB(this)"><img src="images/D4.png" alt="D4"><div class="caption"><strong>D4 NPC对话</strong> Dialogue</div></div>
+<div class="gallery-item" onclick="openLB(this)"><img src="images/D5.png" alt="D5"><div class="caption"><strong>D5 UFO升级</strong> Upgrade</div></div>
+<div class="gallery-item" onclick="openLB(this)"><img src="images/D6.png" alt="D6"><div class="caption"><strong>D6 背包</strong> Inventory</div></div>
+<div class="gallery-item" onclick="openLB(this)"><img src="images/D7.png" alt="D7"><div class="caption"><strong>D7 图鉴</strong> Encyclopedia</div></div>
+<div class="gallery-item" onclick="openLB(this)"><img src="images/D8.png" alt="D8"><div class="caption"><strong>D8 日志</strong> Journal</div></div>
+</div>
+</section>
+
+<!-- Scheme E -->
+<section class="scheme-section scheme-e" id="scheme-e">
+<div class="scheme-header">
+<div class="section-label">SCHEME E</div>
+<h2>🎌 方案E — 星际萌旅 Cosmic Cutie Trip</h2>
+<p style="color:rgba(224,224,255,0.6);margin-top:0.5rem">Undertale遇上宇宙探险 · 糖果色Q萌角色 · 弹幕般能量视觉 · 无厘头幽默感</p>
+<div class="tags"><span>#萌系</span><span>#糖果色</span><span>#Q版</span><span>#幽默</span><span>#弹幕感</span></div>
+<div class="palette">
+<div class="swatch" style="background:#FF6B9D" data-name="星际粉"></div>
+<div class="swatch" style="background:#C471ED" data-name="宇宙紫"></div>
+<div class="swatch" style="background:#1A1A2E" data-name="夜空蓝"></div>
+<div class="swatch" style="background:#FFC947" data-name="星星黄"></div>
+<div class="swatch" style="background:#FFFFFF" data-name="纯白"></div>
+</div>
+</div>
+<div class="gallery">
+<div class="gallery-item" onclick="openLB(this)"><img src="images/E1.png" alt="E1"><div class="caption"><strong>E1 主界面</strong> Main Menu</div></div>
+<div class="gallery-item" onclick="openLB(this)"><img src="images/E2.png" alt="E2"><div class="caption"><strong>E2 世界地图</strong> World Map</div></div>
+<div class="gallery-item" onclick="openLB(this)"><img src="images/E3.png" alt="E3"><div class="caption"><strong>E3 局内跑酷</strong> Parkour HUD</div></div>
+<div class="gallery-item" onclick="openLB(this)"><img src="images/E4.png" alt="E4"><div class="caption"><strong>E4 NPC对话</strong> Dialogue</div></div>
+<div class="gallery-item" onclick="openLB(this)"><img src="images/E5.png" alt="E5"><div class="caption"><strong>E5 UFO升级</strong> Upgrade</div></div>
+<div class="gallery-item" onclick="openLB(this)"><img src="images/E6.png" alt="E6"><div class="caption"><strong>E6 背包</strong> Inventory</div></div>
+<div class="gallery-item" onclick="openLB(this)"><img src="images/E7.png" alt="E7"><div class="caption"><strong>E7 图鉴</strong> Encyclopedia</div></div>
+<div class="gallery-item" onclick="openLB(this)"><img src="images/E8.png" alt="E8"><div class="caption"><strong>E8 日志</strong> Journal</div></div>
+</div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+<p>🛸 Cosmic Drifter — 星际漂流者 | 5套视觉方案 × 8核心界面 = 40张概念设计稿</p>
+<p style="margin-top:0.5rem">Generated with <a href="https://3000.woa.com" target="_blank">三谦(3000)</a> AI Platform | Gemini Pro Image Preview | 2K Resolution</p>
+<p style="margin-top:0.5rem;opacity:0.5">2026-04-17 | Made by Olivierwu</p>
+</footer>
+
+<script>
+function openLB(el){const img=el.querySelector('img');document.getElementById('lb-img').src=img.src;document.getElementById('lightbox').classList.add('active')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('lightbox').classList.remove('active')});
+</script>
+</body>
+</html>
